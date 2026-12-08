@@ -1,41 +1,45 @@
 class Solution {
 public:
-    int lb(vector<int>& nums, int target){
+    int first(vector<int>& nums, int target){
         int low = 0;
         int high = nums.size() - 1;
-        int ans = nums.size();
+        int f = -1;
         while(low <= high){
             int mid = (low + high) / 2;
-            if(nums[mid] >= target){
-                ans = mid;
+            if(nums[mid] == target){
+                f = mid;
                 high = mid - 1;
-            } else {
+            } else if(nums[mid] < target){
                 low = mid + 1;
+            } else {
+                high = mid - 1;
             }
         }
-        return ans;
+        return f;
     }
 
-    int ub(vector<int>& nums, int target){
+    int last(vector<int>& nums, int target){
         int low = 0;
         int high = nums.size() - 1;
-        int ans = nums.size();
+        int l = -1;
         while(low <= high){
             int mid = (low + high) / 2;
-            if(nums[mid] > target){
-                ans = mid;
-                high = mid - 1;
-            } else {
+            if(nums[mid] == target){
+                l = mid;
                 low = mid + 1;
+            } else if(nums[mid] < target){
+                low = mid + 1;
+            } else {
+                high = mid - 1;
             }
         }
-        return ans;
+        return l;
     }
 
     vector<int> searchRange(vector<int>& nums, int target) {
-        int LB = lb(nums, target);
-        int UB = ub(nums, target);
-        if(LB == nums.size() || nums[LB] != target) return {-1, -1};
-        return {LB, UB-1};
+        int f = first(nums, target);
+        if(f == -1) return {-1, -1};
+        int l = last(nums, target);
+        return {f, l};
     }
 };
