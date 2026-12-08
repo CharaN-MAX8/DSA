@@ -33,7 +33,6 @@ public:
     }
 
     vector<int> searchRange(vector<int>& nums, int target) {
-        if(nums.size() == 0) return {-1, -1};
         int LB = lb(nums, target);
         int UB = ub(nums, target);
         if(LB == nums.size() || nums[LB] != target) return {-1, -1};
