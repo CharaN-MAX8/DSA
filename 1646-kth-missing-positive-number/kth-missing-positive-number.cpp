@@ -1,18 +1,17 @@
 class Solution {
 public:
-    int findKthPositive(vector<int>& nums, int k) {
-        unordered_map<int, int> mpp;
-        int maxi = *max_element(nums.begin(), nums.end());
-        maxi = max(maxi, maxi+k);
-        for(int i=0; i<nums.size(); i++){
-            mpp[nums[i]] = 1;
-        }
-        for(int i=1; i<=maxi; i++){
-            if(mpp.find(i) == mpp.end()){
-                k--;
+    int findKthPositive(vector<int>& arr, int k) {
+        int low = 0;
+        int high = arr.size() - 1;
+        while(low <= high){
+            int mid = (low + high) / 2;
+            int missing = arr[mid] - (mid + 1);
+            if(missing < k){
+                low = mid + 1;
+            } else {
+                high = mid - 1;
             }
-            if(k == 0) return i;
         }
-        return -1;
+        return k + 1 + high;
     }
 };
