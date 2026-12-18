@@ -14,25 +14,17 @@ public:
         if(head == NULL || head->next == NULL){
             return head;
         }
-        vector<int> nums;
-        ListNode* temp = head;
-        while(temp != NULL && temp->next != NULL){
-            nums.push_back(temp->val);
-            temp = temp->next->next;
+        ListNode* odd = head;
+        ListNode* even = head->next;
+        ListNode* evenHead = head->next;
+        while(even != NULL && even->next != NULL){
+            odd->next = odd->next->next;
+            even->next = even->next->next;
+
+            odd = odd->next;
+            even = even->next;
         }
-        if(temp) nums.push_back(temp->val);
-        temp = head->next;
-        while(temp != NULL && temp->next != NULL){
-            nums.push_back(temp->val);
-            temp = temp->next->next;
-        }
-        if(temp) nums.push_back(temp->val);
-        temp = head;
-        int i = 0;
-        while(temp){
-            temp->val = nums[i++];
-            temp = temp->next;
-        }
+        odd->next = evenHead;
         return head;
     }
 };
