@@ -11,27 +11,12 @@
 class Solution {
 public:
     ListNode* middleNode(ListNode* head) {
-        ListNode* temp = head;
-        int cnt = 0;
-        while(temp){
-            cnt++;
-            temp = temp->next;
+        ListNode* slow = head;
+        ListNode* fast = head;
+        while(fast != NULL && fast->next != NULL){
+            slow = slow->next;
+            fast = fast->next->next;
         }
-        int k = 0;
-        if(cnt % 2 == 0){
-            k = (cnt / 2) + 1;
-        } else {
-            k = (cnt / 2) + 1;
-        }
-        int z = 0;
-        temp = head;
-        while(temp){
-            z++;
-            if(z == k){
-                head = temp;
-            }
-            temp = temp->next;
-        }
-        return head;
+        return slow;
     }
 };
