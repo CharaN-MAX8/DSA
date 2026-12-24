@@ -12,23 +12,13 @@ class Solution {
 public:
     ListNode* deleteMiddle(ListNode* head) {
         if(head->next == NULL) return NULL;
-        ListNode* temp = head;
-        int cnt = 0;
-        while(temp){
-            cnt++;
-            temp = temp->next;
+        ListNode* slow = head;
+        ListNode* fast = head->next;
+        while(fast->next != NULL && fast->next->next != NULL){
+            slow = slow->next;
+            fast = fast->next->next;
         }
-        int k = cnt / 2;
-        temp = head;
-        while(temp){
-            k--;
-            if(k == 0){
-                break;
-            }
-            temp = temp->next;
-        }
-
-        temp->next = temp->next->next;
+        slow->next = slow->next->next;
         return head;
     }
 };
