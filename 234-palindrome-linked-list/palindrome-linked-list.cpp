@@ -10,30 +10,40 @@
  */
 class Solution {
 public:
+    ListNode* reverse(ListNode* head){
+        if(head == NULL || head->next == NULL) return head;
+        ListNode* prev = NULL;
+        ListNode* temp = head;
+        while(temp){
+            ListNode* NEXT = temp->next;
+            temp->next = prev;
+            prev = temp;
+            temp = NEXT;
+        }
+        return prev;
+    }
+
     bool isPalindrome(ListNode* head) {
+        if(head == NULL || head->next == NULL) return true;
         ListNode* slow = head;
         ListNode* fast = head;
-        while(fast != NULL && fast->next != NULL){
+        while(fast->next != NULL && fast->next->next != NULL){
             slow = slow->next;
             fast = fast->next->next;
         }
+        ListNode* newHead = reverse(slow->next);
 
-        ListNode* fin = slow;
-        ListNode* prev = NULL;
-        while(slow){
-            ListNode* NEXT = slow->next;
-            slow->next = prev;
-            prev = slow;
-            slow = NEXT;
+        ListNode* first = head;
+        ListNode* second = newHead;
+        while(second){
+            if(first->val != second->val){
+                reverse(newHead);
+                return false;
+            }
+            first = first->next;
+            second = second->next;
         }
-        ListNode* newHead = prev;
-
-        ListNode* temp = head;
-        while(newHead != NULL){
-            if(temp->val != newHead->val)return false;
-            temp = temp->next;
-            newHead = newHead->next;
-        }
+        reverse(newHead);
         return true;
     }
 };
